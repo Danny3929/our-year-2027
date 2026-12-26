@@ -15,6 +15,8 @@ export const store = {
     online: typeof navigator === 'undefined' ? true : navigator.onLine,
     pending: false,
     removedFrom: null,     // family name if we were removed (edge 27)
+    prefsLoaded: false,
+    offlinePill: false,
   },
   api: null,
   set(patch) {
@@ -39,7 +41,7 @@ export function attach(api) {
   const uid = st.user.uid;
   unsubs.push(api.watchPrefs(uid, (prefs) => {
     const familyChanged = (prefs.familyId || null) !== (store.state.prefs.familyId || null);
-    store.set({ prefs: { ...store.state.prefs, ...prefs } });
+    store.set({ prefs: { ...store.state.prefs, ...prefs }, prefsLoaded: true });
     if (familyChanged) attachFamily(api, prefs.familyId || null);
   }));
   unsubs.push(api.watchGoals(uid, (goals) => store.set({ goals, loaded: { ...store.state.loaded, goals: true } })));

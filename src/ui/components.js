@@ -4,11 +4,16 @@ import { icon } from './icons.js';
 import { MONTH_SHORT, fmtMonth, monthKey, daysUntilYear } from '../logic/dates.js';
 
 /** SVG progress ring with the % as text (never colour alone). */
-export function ring(pct, { size = 40, stroke = null, color = 'var(--accent)', label = true, dim = false } = {}) {
+const lastPct = new Map(); // ring key -> last shown %, so the ring animates on change only
+export function ring(pct, { size = 40, stroke = null, color = 'var(--accent)', label = true, dim = false, key = null } = {}) {
   const sw = stroke ?? Math.max(3, Math.round(size * 0.1));
   const r = (size - sw) / 2;
   const c = 2 * Math.PI * r;
-  const off = c * (1 - Math.max(0, Math.min(100, pct)) / 100);
+  const offOf = (p) => c * (1 - Math.max(0, Math.min(100, p)) / 100);
+  const prev = key !== null && lastPct.has(key) ? lastPct.get(key) : pct;
+  if (key !== null) lastPct.set(key, pct);
+  const off = offOf(prev);
+  if (prev !== pct) requestAnimationFrame(() => requestAnimationFrame(() => svg.querySelector('.ring-fill')?.setAttribute('stroke-dashoffset', offOf(pct))));
   const svg = s('svg', { width: size, height: size, viewBox: `0 0 ${size} ${size}`, class: 'ring', 'aria-hidden': 'true' },
     s('circle', { cx: size / 2, cy: size / 2, r, fill: 'none', stroke: 'var(--ring-track)', 'stroke-width': sw }),
     s('circle', {

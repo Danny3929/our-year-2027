@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Our Year 2027</title>
+  <meta name="description" content="Plan the year together. A family planner for 2027.">
+  <meta name="theme-color" content="#F6F1E7">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icon-192.png">
+  <script>
+    // Theme before first paint (no flash of the wrong theme).
+    try {
+      var t = localStorage.getItem('oy:theme');
+      if (t !== 'journal' && t !== 'luxe' && t !== 'bright') t = 'journal';
+      document.documentElement.setAttribute('data-theme', t);
+    } catch (e) { document.documentElement.setAttribute('data-theme', 'journal'); }
+  </script>
+</head>
+<body>
+  <div id="app" aria-live="off"></div>
+  <div id="sheets"></div>
+  <div id="toasts" aria-live="polite"></div>
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>

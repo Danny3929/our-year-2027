@@ -51,10 +51,14 @@ export const localAdapter = {
   // ---- session (demo: you are one of the 4 people) ----
   async init() {
     load();
-    const uid = storage()?.getItem(ME) || 'p1';
-    return { uid, email: null };
+    const uid = storage()?.getItem(ME);
+    return uid ? { uid, email: null } : null;
   },
   switchPerson(uid) { storage()?.setItem(ME, uid); },
+  async signUp() { throw Object.assign(new Error('demo'), { code: 'oy/demo' }); },
+  async signIn() { throw Object.assign(new Error('demo'), { code: 'oy/demo' }); },
+  async resetPassword() { throw Object.assign(new Error('demo'), { code: 'oy/demo' }); },
+  onPending() {},
   async signOut() { storage()?.removeItem(ME); },
   reset(empty = false) { mem = empty ? buildEmptySeed() : buildSeed(); emit(); },
 
@@ -63,7 +67,7 @@ export const localAdapter = {
     return watch(() => {
       const d = load();
       const inFam = d.family && d.family.memberUids.includes(uid);
-      cb({ ...clone(user(uid).prefs), familyId: inFam ? d.family.id : null });
+      cb({ profileDone: !!inFam, ...clone(user(uid).prefs), familyId: inFam ? d.family.id : null });
     });
   },
   async setPrefs(uid, patch) { Object.assign(user(uid).prefs, patch); emit(); },
@@ -118,11 +122,12 @@ export const localAdapter = {
     return hb.id;
   },
   async deleteHabit(uid, id) { const u = user(uid); u.habits = u.habits.filter((x) => x.id !== id); emit(); },
-  async toggleHabitDay(uid, hid, day) {
+  async toggleHabitDay(uid, hid, day, on) {
     const hb = user(uid).habits.find((x) => x.id === hid);
     if (!hb) return;
     hb.log = hb.log || {};
-    if (hb.log[day]) delete hb.log[day]; else hb.log[day] = true;
+    const next = on === undefined ? !hb.log[day] : on;
+    if (next) hb.log[day] = true; else delete hb.log[day];
     emit();
   },
 
@@ -134,6 +139,7 @@ export const localAdapter = {
 
   async createFamily(uid, name, member) {
     const d = load();
+    user(uid).prefs.profileDone = false;
     d.family = { id: uidGen('fam'), name, ownerUid: uid, memberUids: [uid], members: { [uid]: member }, inviteCode: generateCode(), createdAt: Date.now() };
     emit();
     return d.family.id;
@@ -145,6 +151,7 @@ export const localAdapter = {
     if (!d.family || d.family.inviteCode !== code) throw Object.assign(new Error('not found'), { code: 'oy/no-code' });
     if (d.family.memberUids.includes(uid)) return d.family.id; // joining twice is a no-op
     if (d.family.memberUids.length >= 4) throw Object.assign(new Error('full'), { code: 'oy/full' });
+    user(uid).prefs.profileDone = false;
     d.family.memberUids.push(uid);
     d.family.members[uid] = member;
     activity(uid, 'member_joined', {});
@@ -152,6 +159,7 @@ export const localAdapter = {
     return d.family.id;
   },
   async leaveFamily(uid) {
+    user(uid).prefs.profileDone = false;
     const d = load();
     if (!d.family) return;
     d.family.memberUids = d.family.memberUids.filter((x) => x !== uid);
@@ -166,7 +174,7 @@ export const localAdapter = {
     emit();
   },
   async renameFamily(fid, name) { load().family.name = name; emit(); },
-  async rotateCode(fid) { load().family.inviteCode = generateCode(); emit(); },
+  async rotateCode(fid, _old) { load().family.inviteCode = generateCode(); emit(); },
   async removeMember(fid, uid) { return this.leaveFamily(uid); },
 
   // ---- shared goals ----

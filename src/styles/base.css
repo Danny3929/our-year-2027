@@ -1,0 +1,37 @@
+/* Base: reset, type, focus. Rem-based so Android font scaling works. */
+*, *::before, *::after { box-sizing: border-box; }
+html { font-size: 100%; -webkit-text-size-adjust: 100%; background: var(--bg); }
+body {
+  margin: 0; min-height: 100dvh; background: var(--bg); color: var(--ink);
+  font-family: var(--font-body); font-size: var(--t-md); line-height: var(--lh-md);
+  -webkit-font-smoothing: antialiased; -webkit-tap-highlight-color: transparent;
+  overflow-x: hidden;
+}
+[data-theme="luxe"] body { font-variant-numeric: tabular-nums; }
+[data-theme="luxe"] body::before {
+  /* the one allowed atmosphere: very low-contrast navy radial behind content */
+  content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  background: radial-gradient(120% 70% at 50% -10%, #1A2440 0%, rgb(11 15 26 / 0) 70%);
+}
+h1, h2, h3, p { margin: 0; }
+h1, .display { font-family: var(--font-display); font-weight: var(--display-weight); letter-spacing: var(--display-track); }
+button, input, select, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; background: none; border: 0; padding: 0; }
+a { color: inherit; }
+img, svg { display: block; }
+:focus { outline: none; }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; border-radius: 6px; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.muted { color: var(--ink-2); }
+.small { font-size: var(--t-sm); line-height: var(--lh-sm); }
+.xs { font-size: var(--t-xs); line-height: var(--lh-xs); }
+.strong { font-weight: var(--w-strong); }
+.num { font-variant-numeric: tabular-nums; }
+.row { display: flex; align-items: center; gap: var(--s-3); }
+.grow { flex: 1; min-width: 0; }
+.wrap-text { overflow-wrap: anywhere; }
+.ellipsis { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.stack > * + * { margin-top: var(--s-4); }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0ms !important; transition-duration: 0ms !important; }
+}
