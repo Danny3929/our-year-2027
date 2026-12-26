@@ -4,11 +4,13 @@ import { MONTH_SHORT } from '../logic/dates.js';
 
 const css = (name) => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
 
-export function drawSummary(r, { name, title }) {
+export function drawSummary(r, { name, title, colorIdx = 0 }) {
   const W = 1080, H = 1350, c = document.createElement('canvas');
   c.width = W; c.height = H;
   const g = c.getContext('2d');
   const bg = css('--bg'), ink = css('--ink'), ink2 = css('--ink-2'), accent = css('--accent'), soft = css('--accent-soft'), track = css('--surface-2'), surf = css('--surface');
+  // same rule as the Home ribbon: the theme's current-month colour, or (Bright) the person's own colour
+  const current = css('--ribbon-current') || css(`--p${colorIdx}`) || accent;
   const display = css('--font-display') || 'serif', body = css('--font-body') || 'sans-serif';
   g.fillStyle = bg; g.fillRect(0, 0, W, H);
   g.fillStyle = ink; g.font = `600 84px ${display}`; g.fillText(title, 80, 170);
@@ -16,10 +18,14 @@ export function drawSummary(r, { name, title }) {
   // ribbon
   const cur = r.timeline.findIndex((m) => m.current);
   const sw = (W - 160 - 11 * 10) / 12;
+  // past months: accent, stronger the more got done (steps + check-ins), so it reads in every theme
+  const busiest = Math.max(1, ...r.timeline.map((m) => m.milestones + m.checkins));
   r.timeline.forEach((m, i) => {
     const x = 80 + i * (sw + 10);
-    g.fillStyle = m.current ? accent : m.future ? track : soft;
-    roundRect(g, x, 300, sw, 90, 14); g.fill();
+    roundRect(g, x, 300, sw, 90, 14);
+    if (m.future) { g.fillStyle = track; g.fill(); }
+    else if (m.current) { g.fillStyle = current; g.fill(); }
+    else { g.fillStyle = soft; g.fill(); g.globalAlpha = 0.25 + 0.6 * ((m.milestones + m.checkins) / busiest); g.fillStyle = accent; g.fill(); g.globalAlpha = 1; }
     g.fillStyle = i === cur ? ink : ink2; g.font = `${i === cur ? 600 : 400} 30px ${body}`;
     g.fillText(MONTH_SHORT[i][0], x + sw / 2 - 9, 440);
   });

@@ -61,5 +61,5 @@ export function reviewScreen() {
         avatar(fam.members[u], { size: 28 }), h('span', { style: { width: '84px' }, class: 'small ellipsis' }, memberName(fam.members, u)),
         h('span', { class: 'grow bar', role: 'img', 'aria-label': `${n} steps` }, h('span', { class: 'bar-fill', style: { width: `${(100 * n) / maxSteps}%`, background: `var(--p${fam.members[u].colorIdx})` } })),
         h('span', { class: 'strong num small', style: { width: '24px', textAlign: 'right' } }, String(n)))))) : null,
-    h('div', null, button('Share summary', { kind: 'outline', iconName: 'share', testid: 'share-summary', onclick: () => shareSummary(r, { name: app.me()?.name || '', title }).then((how) => { if (how === 'downloaded') toast('Summary picture saved.'); }).catch(() => toast('Could not share right now.', { danger: true })) })));
+    h('div', null, button('Share summary', { kind: 'outline', iconName: 'share', testid: 'share-summary', onclick: () => shareSummary(r, { name: app.me()?.name || '', title, colorIdx: app.me()?.colorIdx || 0 }).then((how) => { if (how === 'downloaded') toast('Summary picture saved.'); }).catch(() => toast('Could not share right now.', { danger: true })) })));
 }
