@@ -61,7 +61,7 @@ function hero(goals, active, t, rd, started) {
       emptyState({
         title: started ? 'What do you want 2027 to bring?' : 'Set your goals now',
         text: started ? 'Pick a place to start. You can change everything later.' : `2027 starts in ${daysUntilYear(t)} days. Write down what you want from it.`,
-        action: h('div', { class: 'chips', style: { justifyContent: 'center' } },
+        action: h('div', { class: 'chips chips-center' },
           ['health', 'money', 'learning'].map((c) => h('a', { class: 'chip', href: `#/goal/new?cat=${c}` }, icon(c === 'money' ? 'coins' : c, { size: 18 }), c[0].toUpperCase() + c.slice(1)))),
       }),
       !started ? h('div', { style: { textAlign: 'center' } }, button('Add your first goal', { onclick: () => app.go('/goal/new'), testid: 'add-first-goal' })) : null);

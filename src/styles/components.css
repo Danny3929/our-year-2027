@@ -115,11 +115,14 @@ button.lrow:active, a.lrow:active { background: var(--surface-2); }
 /* ---------- chips ---------- */
 .chips { display: flex; gap: var(--s-2); overflow-x: auto; scrollbar-width: none; padding: 2px; margin: 0 -2px; }
 .chips::-webkit-scrollbar { display: none; }
+/* centred chip rows wrap instead of scrolling (a centred scroller hides its first chip) */
+.chips-center { justify-content: center; flex-wrap: wrap; overflow: visible; }
 .chip {
   flex: none; min-height: 44px; padding: 0 var(--s-4); border-radius: var(--r-pill); display: inline-flex; align-items: center; gap: 6px;
   background: var(--surface-2); color: var(--ink); font-size: var(--t-sm); font-weight: var(--w-strong);
   transition: background var(--dur-1), transform var(--dur-1) var(--ease);
 }
+a.chip { text-decoration: none; }
 .chip:active { transform: scale(.96); }
 .chip[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); }
 

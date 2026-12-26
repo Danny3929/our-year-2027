@@ -48,7 +48,7 @@ export function goalsScreen(_p, query) {
         fold('Done', by('done')), fold('Dropped', by('dropped'))]
       : emptyState({
         title: 'What do you want 2027 to bring?', text: 'Goals are private. Only you can see them.', iconName: 'goals', testid: 'goals-empty',
-        action: h('div', { class: 'chips', style: { justifyContent: 'center' } }, ['health', 'money', 'learning'].map((c) => h('a', { class: 'chip', href: `#/goal/new?cat=${c}` }, icon(CATEGORY_ICON[c], { size: 16 }), CATEGORY_LABEL[c]))),
+        action: h('div', { class: 'chips chips-center' }, ['health', 'money', 'learning'].map((c) => h('a', { class: 'chip', href: `#/goal/new?cat=${c}` }, icon(CATEGORY_ICON[c], { size: 16 }), CATEGORY_LABEL[c]))),
       }),
     h('a', { class: 'fab', href: '#/goal/new', 'aria-label': 'New goal', 'data-testid': 'fab-goal' }, icon('plus', { size: 28 })));
 }

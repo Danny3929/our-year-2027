@@ -1,7 +1,8 @@
 // Year in Review.
 import { h } from '../ui/h.js';
 import { icon, moodFace, MOOD_LABEL, CATEGORY_ICON } from '../ui/icons.js';
-import { emptyState, avatar, sectionHead } from '../ui/components.js';
+import { emptyState, avatar, sectionHead, button } from '../ui/components.js';
+import { toast } from '../ui/toast.js';
 import { store } from '../data/store.js';
 import { app } from '../app.js';
 import { MONTH_SHORT, fmtMonth, PLAN_YEAR } from '../logic/dates.js';
@@ -9,6 +10,7 @@ import { reviewNumbers } from '../logic/review.js';
 import { yearStarted } from '../logic/checkins.js';
 import { CATEGORY_LABEL } from '../logic/validate.js';
 import { fmtMoney, memberName } from '../logic/activity.js';
+import { shareSummary } from '../ui/shareImage.js';
 
 const tile = (num, label, testid) => h('div', { class: 'card num-tile', 'data-testid': testid }, h('p', { class: 'big-num' }, num), h('p', { class: 'muted small' }, label));
 
@@ -58,5 +60,6 @@ export function reviewScreen() {
       h('ul', { class: 'list' }, Object.entries(r.family.stepsBy).filter(([u]) => fam.members[u]).map(([u, n]) => h('li', { class: 'lrow', style: { minHeight: '44px' } },
         avatar(fam.members[u], { size: 28 }), h('span', { style: { width: '84px' }, class: 'small ellipsis' }, memberName(fam.members, u)),
         h('span', { class: 'grow bar', role: 'img', 'aria-label': `${n} steps` }, h('span', { class: 'bar-fill', style: { width: `${(100 * n) / maxSteps}%`, background: `var(--p${fam.members[u].colorIdx})` } })),
-        h('span', { class: 'strong num small', style: { width: '24px', textAlign: 'right' } }, String(n)))))) : null);
+        h('span', { class: 'strong num small', style: { width: '24px', textAlign: 'right' } }, String(n)))))) : null,
+    h('div', null, button('Share summary', { kind: 'outline', iconName: 'share', testid: 'share-summary', onclick: () => shareSummary(r, { name: app.me()?.name || '', title }).then((how) => { if (how === 'downloaded') toast('Summary picture saved.'); }).catch(() => toast('Could not share right now.', { danger: true })) })));
 }

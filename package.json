@@ -15,6 +15,7 @@
     "test:e2e": "npm run build:emu && firebase emulators:exec --only auth,firestore --project demo-our-year \"node tests/e2e/family.e2e.mjs\"",
     "test:all": "npm test && npm run test:rules && npm run test:e2e",
     "shots": "node scripts/shots.mjs",
+    "shots:share": "node scripts/share-shot.mjs",
     "icons": "node scripts/icons.mjs",
     "apk": "node scripts/apk.mjs",
     "deploy:pages": "node scripts/deploy-pages.mjs"

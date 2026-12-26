@@ -99,6 +99,7 @@ for (const s of ['home', 'goals', 'habits', 'review']) {
 }
 if (want('our-year-ready-review-journal')) { await open(page, { theme: 'journal', hash: '#/review', date: '2026-12-29' }); await page.screenshot({ path: `${OUT}/our-year-ready-review-journal.png` }); }
 if (want('our-year-home-320')) { await open(page, { theme: 'journal', hash: '#/home', w: 320, h: 700 }); const sw = await page.evaluate(() => document.documentElement.scrollWidth); console.log('320px scrollWidth', sw); await page.screenshot({ path: `${OUT}/our-year-home-320-journal.png` }); }
+if (want('our-year-home-320-empty')) { await open(page, { theme: 'journal', hash: '#/home', w: 320, h: 700, empty: true, date: '2026-12-29' }); const sw = await page.evaluate(() => document.documentElement.scrollWidth); console.log('320px empty scrollWidth', sw); if (sw > 320) results.push({ file: 'home-320-empty overflow', serious: 1 }); await page.screenshot({ path: `${OUT}/our-year-home-320-empty-journal.png` }); }
 
 await browser.close();
 writeFileSync('tests/out/shots-summary.json', JSON.stringify(results, null, 2));
