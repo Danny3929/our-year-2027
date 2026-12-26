@@ -16,3 +16,7 @@ tests/e2e/out/
 tests/out/
 .plan-scratch/
 session.log
+
+BRIEF.md
+PLAN.md
+
