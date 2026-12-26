@@ -24,7 +24,8 @@
 | 9 APK + Pages | yes | 5af1094, site live |
 | 10 e2e + Android | e2e yes; Android smoke test **skipped** (emulator busy, see 9) | 7e9254d |
 | 11 docs | yes | last commit |
-| extra: share summary + 320 px chip fix | yes | c8bfb09 |
+| extra: share summary + 320 px chip fix | yes | c8bfb09, 070f599 |
+| extra: Habits first-use hint, desktop side-nav centring, desktop side padding | yes | c079cf3, b8399b7, 3d1332c |
 
 ## 2. What it is
 "Our Year 2027": a family planner for 4 people. Private goals with monthly steps and a progress ring, monthly
@@ -105,6 +106,8 @@ checkin, family, shared, habits, review (+ review-long), settings in journal/lux
 - Desktop: fixed columns overflowing next to the side nav. 320 px: fixed colour swatches overflowing (now no horizontal scroll).
 - 320 px empty account: the centred category chips on empty Home and Goals ran off the card and pushed the tab bar wider;
   they now wrap (`.chips-center`). The checker `scripts/overflow.mjs` (6 screens x 3 themes, `OV_EMPTY`/`OV_DATE`) found it and now passes.
+- Desktop: side-nav labels sat at the top of their pills (now centred); wide Home touched the right window edge (40 px side padding).
+- Habits: added "Tap a circle to tick today" hint, shown only until something is ticked today (checked: visible before, gone after).
 - Welcome: fixed the ribbon always saying "starts in 1 day".
 - Money: now "KES 38,000" everywhere (Intl gave "Ksh").
 - Open (minor): "Getting ready" Home with the demo seed shows rings with progress from 2027 data (only possible in the demo date override).
