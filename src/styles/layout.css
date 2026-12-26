@@ -43,7 +43,7 @@
   body.with-nav #app { margin-left: 240px; }
   .page { max-width: 720px; padding-bottom: var(--s-8); }
   .page.home-wide { max-width: 1040px; }
-  .home-wide .home-cols { display: grid; grid-template-columns: 600px 400px; gap: 40px; align-items: start; }
+  .home-wide .home-cols { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 40px; align-items: start; }
   .home-wide .home-cols > div + div { margin-top: 0; }
   .sticky-bar { left: 240px; justify-content: center; }
   .sticky-bar > .btn { max-width: 480px; }

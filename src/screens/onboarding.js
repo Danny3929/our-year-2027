@@ -12,12 +12,13 @@ import { LIMITS } from '../logic/validate.js';
 import { normaliseCode, isValidCode } from '../logic/invite.js';
 import { colourPicker, themeTiles } from './settings.js';
 import { attach } from '../data/store.js';
+import { today } from '../logic/clock.js';
 
 const EMU = import.meta.env.VITE_EMULATOR === '1';
 
 function art() {
   // the Year Ribbon as the only "illustration": empty, with the countdown or the year label
-  return h('div', { class: 'art', 'aria-hidden': 'true', inert: true }, ribbon({ months: yearMonths().map((m) => ({ month: m, dots: [] })), today: '2026-12-31', personColorIdx: 0 }));
+  return h('div', { class: 'art', 'aria-hidden': 'true', inert: true }, ribbon({ months: yearMonths().map((m) => ({ month: m, dots: [] })), today: today(), personColorIdx: 0 }));
 }
 
 export function welcomeScreen() {
