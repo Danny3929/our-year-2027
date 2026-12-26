@@ -71,8 +71,7 @@ export function authScreen(_p, query) {
     const sp = h('span', { class: 'spinner', 'aria-hidden': 'true' }); submit.prepend(sp);
     try {
       const user = mode === 'up' ? await app.api.signUp(em, pass.value) : await app.api.signIn(em, pass.value);
-      store.set({ user, prefsLoaded: false });
-      attach(app.api);
+      if (store.state.user?.uid !== user.uid) { store.set({ user, prefsLoaded: false }); attach(app.api); } // onAuth may have done it already
       app.replace('/home');
     } catch (err) { showErr(friendly(err)); } finally { submit.disabled = false; sp.remove(); }
   } },

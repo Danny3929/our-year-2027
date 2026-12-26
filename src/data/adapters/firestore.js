@@ -218,6 +218,8 @@ export const firestoreAdapter = {
   async leaveFamily(uid, fid) {
     const famRef = doc(db, 'families', fid);
     const fam = (await getDoc(famRef)).data();
+    // prefs first: the family listeners detach before the rules start denying them (no 'removed' notice)
+    await setDoc(doc(db, 'users', uid), { familyId: null, profileDone: false }, { merge: true });
     if (fam.members.length === 1 && fam.createdBy === uid) {
       try { await deleteDoc(doc(db, 'invites', fam.code)); } catch { /* ignore */ }
       await deleteDoc(famRef);

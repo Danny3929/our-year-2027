@@ -33,6 +33,10 @@ async function newUser(label) {
   page.on('console', (m) => { if (m.type() === 'error') errors.push(`${label} console: ${m.text()}`); });
   page.setDefaultTimeout(15000);
   pages.push([label, page]);
+  if (process.env.E2E_TRACE) {
+    await page.evaluateOnNewDocument(() => { const b = history.back.bind(history); history.back = () => { console.log('DBG back ' + new Error().stack.split('\n').slice(1, 5).join(' | ')); b(); }; addEventListener('hashchange', (e) => console.log('DBG hc ' + e.oldURL.split('#')[1] + ' -> ' + e.newURL.split('#')[1])); });
+    page.on('console', (m) => { if (m.text().startsWith('DBG')) console.log('   ', label, m.text().slice(0, 400)); });
+  }
   return page;
 }
 const tid = (id) => `[data-testid="${id}"]`;
@@ -46,7 +50,13 @@ async function type(page, id, text) {
   await page.$eval(tid(id), (e) => { e.value = ''; });
   await page.type(tid(id), text);
 }
-async function go(page, hash) { await page.evaluate((h) => { location.hash = h; }, hash); await sleep(300); }
+async function go(page, hash) {
+  for (let i = 0; i < 3; i++) {
+    await page.evaluate((h) => { location.hash = h; }, hash); await sleep(300);
+    if (await page.evaluate((h) => location.hash.slice(1) === h, hash)) return;
+    console.log('    (navigation to', hash, 'did not stick, retrying)');
+  }
+}
 const textOf = (page) => page.evaluate(() => document.body.innerText);
 async function setToday(page, d) { await page.evaluate((x) => window.__oyTest.setToday(x), d); await sleep(200); }
 
@@ -172,7 +182,17 @@ try {
   const broken = await A.$eval(tid(`streak-${hid}`), (e) => e.textContent);
   ok(broken === '0 days', `a missed day breaks the streak (12 March shows "${broken}")`);
 
-  // 5. sign out, sign in as B in the same browser: none of A's data
+  // 5. B leaves the family (needs the "remove only yourself" rule); A sees one member left
+  await go(B, '/settings');
+  await click(B, 'leave-family');
+  await click(B, 'confirm-ok');
+  await B.waitForSelector(tid('screen-family-setup'));
+  ok(true, 'B left the family and is back on Family setup');
+  await go(A, '/family');
+  await A.waitForFunction(() => !document.body.innerText.includes('Person 2'), { timeout: 10000 });
+  ok(true, "A's family list no longer shows Person 2");
+
+  // 6. sign out, sign in as B in the same browser: none of A's data
   await go(A, '/settings');
   await click(A, 'sign-out');
   await A.waitForSelector(tid('screen-welcome'));
@@ -180,10 +200,11 @@ try {
   await type(A, 'auth-email', 'person.b@example.test');
   await type(A, 'auth-pass', 'correct-horse-9');
   await click(A, 'auth-submit');
-  await A.waitForSelector(tid('screen-home'));
-  await go(A, '/goals');
+  await A.waitForSelector(tid('screen-family-setup'));
   await sleep(800);
-  ok(!(await textOf(A)).includes('Secret surprise for B'), "after sign-out, B on A's browser sees none of A's goals");
+  const leftover = await A.evaluate(() => window.__oyTest.store.state.goals.length);
+  ok(!(await textOf(A)).includes('Secret surprise for B') && leftover === 0, `after sign-out, B on A's browser holds none of A's goals (${leftover})`);
+  ok(!(await textOf(A)).includes('no longer in'), 'a voluntary leave shows no removed notice');
   await A.screenshot({ path: 'tests/e2e/out/final.png' });
 } catch (e) {
   failed++;

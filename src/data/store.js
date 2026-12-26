@@ -57,6 +57,8 @@ function attachFamily(api, fid) {
   const onDenied = () => {
     const name = store.state.family?.name || 'the family';
     store.set({ family: null, shared: [], activity: [], removedFrom: name });
+    const uid = store.state.user?.uid;
+    if (uid) Promise.resolve(api.setPrefs(uid, { familyId: null, profileDone: false })).catch(() => {});
   };
   famUnsubs.push(api.watchFamily(fid, (family) => store.set({ family, loaded: { ...store.state.loaded, family: true } }), onDenied));
   famUnsubs.push(api.watchShared(fid, (shared) => store.set({ shared, loaded: { ...store.state.loaded, shared: true } }), onDenied));

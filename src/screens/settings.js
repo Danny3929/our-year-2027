@@ -80,7 +80,7 @@ export function settingsScreen() {
   const leave = async () => {
     const others = fam.memberUids.length - 1;
     if (!(await confirmDialog({ title: `Leave ${fam.name}?`, text: others ? 'Your personal goals and habits stay with you. You can join again with the code.' : 'You are the last person, so the family and its shared goals will be deleted.', ok: 'Leave', danger: true }))) return;
-    try { await app.api.leaveFamily(uid, fam.id); app.replace('/family-setup'); } catch (e) { toast(friendly(e), { danger: true }); }
+    try { await app.api.leaveFamily(uid, fam.id); setTimeout(() => store.set({ removedFrom: null }), 500); app.replace('/family-setup'); } catch (e) { toast(friendly(e), { danger: true }); }
   };
 
   return h('main', { class: 'page', 'data-testid': 'screen-settings' },
