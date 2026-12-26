@@ -54,6 +54,10 @@ export function habitsScreen() {
             x.cadence === 'weekly' ? null : dots(x, t)),
           h('span', { class: 'muted', 'aria-hidden': 'true' }, icon('chevron', { size: 20 })));
       }))
+      : null,
+    // first-use hint: gone as soon as anything is ticked today
+    list.length && !list.some((x) => x.log?.[t]) ? h('p', { class: 'muted small', 'data-testid': 'habits-hint', style: { marginTop: 'var(--s-3)' } }, 'Tap a circle to tick today. Tap a name to see its history.') : null,
+    list.length ? null
       : emptyState({ title: 'Small daily things add up.', text: 'Walk, read, pray, practise. Tick it each day and watch the streak grow.', iconName: 'habits', action: button('Add a habit', { onclick: () => openSheet('habit'), testid: 'add-habit' }), testid: 'habits-empty' }),
     archived.length ? h('section', null, sectionHead('Archived'), h('ul', { class: 'list' }, archived.map((x) => h('li', null, h('a', { class: 'lrow', href: `#/habit/${x.id}`, style: { textDecoration: 'none' } }, h('span', { class: 'lrow-sub grow' }, x.title)))))) : null,
     list.length ? h('button', { class: 'fab', type: 'button', 'aria-label': 'New habit', onclick: () => openSheet('habit'), 'data-testid': 'fab' }, icon('plus', { size: 28 })) : null);
