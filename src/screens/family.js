@@ -117,7 +117,7 @@ export function sharedDetailScreen({ id }) {
             try { const r = await app.api.tickStep(app.fid(), s.id, x.id, app.uid()); if (r?.offline) toast('Saved offline. It will sync.'); } catch (e) { toast(friendly(e), { danger: true }); }
           },
         },
-        h('span', { class: 'tick', style: { width: '28px', height: '28px' }, 'aria-pressed': x.done ? 'true' : 'false' }, icon('check', { size: 18 })),
+        h('span', { class: `tick${x.done ? ' on' : ''}`, style: { width: '28px', height: '28px' } }, icon('check', { size: 18 })),
         h('span', { class: 'grow' }, h('span', { class: 'lrow-title', style: { display: 'block', fontWeight: 400 } }, x.title),
           x.done ? h('span', { class: 'lrow-sub' }, `by ${memberName(members, x.doneBy)}${x.doneAt ? `, ${fmtDay(dayOf(x.doneAt))}` : ''}`) : null),
         by ? avatar(by, { size: 20 }) : null));

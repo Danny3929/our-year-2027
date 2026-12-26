@@ -1,0 +1,7 @@
+rules_version = '2';
+// DELIBERATELY OPEN. Only used to prove tests/rules can fail: RULES_FILE=tests/rules/open.rules
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /{document=**} { allow read, write: if true; }
+  }
+}

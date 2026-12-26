@@ -17,7 +17,7 @@ const EMU = import.meta.env.VITE_EMULATOR === '1';
 
 function art() {
   // the Year Ribbon as the only "illustration": empty, with the countdown or the year label
-  return h('div', { class: 'art', 'aria-hidden': 'true' }, ribbon({ months: yearMonths().map((m) => ({ month: m, dots: [] })), today: '2026-12-31', personColorIdx: 0 }));
+  return h('div', { class: 'art', 'aria-hidden': 'true', inert: true }, ribbon({ months: yearMonths().map((m) => ({ month: m, dots: [] })), today: '2026-12-31', personColorIdx: 0 }));
 }
 
 export function welcomeScreen() {
@@ -44,7 +44,7 @@ export function authScreen(_p, query) {
     onclick: () => { const on = pass.type === 'password'; pass.type = on ? 'text' : 'password'; show.setAttribute('aria-pressed', String(on)); show.setAttribute('aria-label', on ? 'Hide password' : 'Show password'); } }, icon('review', { size: 20 }));
   const errEl = h('p', { class: 'field-error', id: 'a-err', role: 'alert', hidden: true });
   const title = h('h1', { class: 'topbar-title' });
-  const submit = button('', { full: true, type: 'submit', testid: 'auth-submit' });
+  const submit = button('Create account', { full: true, type: 'submit', testid: 'auth-submit' });
   const swap = h('button', { type: 'button', class: 'btn-text', 'data-testid': 'auth-swap' });
   const forgot = button('Forgot password?', { kind: 'text', small: true, onclick: async () => {
     if (!email.value) { showErr('Type your email first, then tap Forgot password.'); return; }
@@ -144,8 +144,9 @@ export function profileSetupScreen() {
     go.disabled = true;
     try {
       await app.api.updateMember(fam.id, uid, { name: n.slice(0, LIMITS.memberName), initial: (initial.value.trim() || n[0]).toUpperCase(), colorIdx });
-      await app.api.setPrefs(uid, { profileDone: true });
-      app.replace('/home');
+      // not awaited: the prefs listener flips profileDone at once and the route guard moves to Home;
+      // awaiting the server ack here used to yank the user back to Home after they had moved on.
+      app.api.setPrefs(uid, { profileDone: true }).catch((e) => toast(friendly(e), { danger: true }));
     } catch (e) { go.disabled = false; toast(friendly(e), { danger: true }); }
   } });
   return h('main', { class: 'page no-tabs', style: { maxWidth: '480px' }, 'data-testid': 'screen-profile-setup' },

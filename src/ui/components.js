@@ -44,11 +44,11 @@ export function ribbon({ months, today, personColorIdx = 0, onMonth = null }) {
     const label = `${fmtMonth(m.month)}${state === 'current' ? ', current month' : ''}, ${m.dots.length ? `${done} of ${m.dots.length} milestones done` : 'no milestones'}`;
     const dots = m.dots.slice(0, 4).map((d) => h('span', { class: `rdot ${d.done ? 'done' : ''}` }));
     if (m.dots.length > 4) dots.push(h('span', { class: 'rmore', 'aria-hidden': 'true' }, '+'));
-    return h('button', {
-      class: `rseg ${state}`, type: 'button', 'aria-label': label, role: 'listitem',
+    return h('div', { role: 'listitem' }, h('button', {
+      class: `rseg ${state}`, type: 'button',
       'data-testid': `ribbon-${m.month}`, onclick: onMonth ? () => onMonth(m.month) : null,
       style: state === 'current' ? { '--seg-current': `var(--ribbon-current, var(--p${personColorIdx}))` } : null,
-    }, h('span', { class: 'rbar' }, h('span', { class: 'rdots' }, dots)), h('span', { class: 'rletter', 'aria-hidden': 'true' }, MONTH_SHORT[i][0]));
+    }, h('span', { class: 'rbar' }, h('span', { class: 'rdots' }, dots)), h('span', { class: 'rletter', 'aria-hidden': 'true' }, MONTH_SHORT[i][0]), h('span', { class: 'sr-only' }, label)));
   });
   const caption = before
     ? `2027 starts in ${daysUntilYear(today)} day${daysUntilYear(today) === 1 ? '' : 's'}`

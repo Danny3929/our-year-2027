@@ -4,11 +4,8 @@ export function memberName(members, uid) {
 }
 
 export function fmtMoney(amount, currency = 'KES') {
-  try {
-    return new Intl.NumberFormat('en-KE', { style: 'currency', currency, maximumFractionDigits: 0 }).format(amount);
-  } catch {
-    return `${currency} ${Math.round(amount).toLocaleString('en-KE')}`;
-  }
+  const n = Math.round(Math.abs(amount)).toLocaleString('en-KE');
+  return `${amount < 0 ? '-' : ''}${currency} ${n}`; // "KES 38,000", same on every device
 }
 
 export function activityText(item, members) {

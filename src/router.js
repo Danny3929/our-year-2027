@@ -11,6 +11,7 @@ let currentKey = null;
 let currentRoute = null;
 let lastDay = null;
 let scheduled = false;
+let lastWasSkeleton = false;
 
 export function route(pattern, screen, opts = {}) {
   const keys = [];
@@ -45,7 +46,7 @@ export function render(force = false) {
   if (to && to !== path) { app.replace(to); return; }
   const key = path;
   const isNew = key !== currentKey;
-  if (!isNew && !force && m.r.static) { syncSheet(); return; }
+  if (!isNew && !force && m.r.static && !lastWasSkeleton) { syncSheet(); return; }
   const y = isNew ? 0 : window.scrollY;
   const root = document.getElementById('app');
   const waiting = store.state.user && !store.state.prefsLoaded;
@@ -56,6 +57,7 @@ export function render(force = false) {
     console.error(e);
     page = h('main', { class: 'page' }, h('p', null, 'Something went wrong. Try again.'));
   }
+  lastWasSkeleton = !!waiting;
   if (isNew) page.classList.add('enter');
   const nav = m.r.tabs === false || waiting ? [] : [sidenav(m.r.tab), tabbar(m.r.tab)];
   document.body.classList.toggle('with-nav', nav.length > 0);

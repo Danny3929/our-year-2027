@@ -19,7 +19,7 @@ import {
 import { firebaseConfig } from '../../firebase-config.js';
 import { canCheckIn } from '../../logic/checkins.js';
 import { generateCode, normaliseCode, isValidCode } from '../../logic/invite.js';
-import { today as clockToday } from '../../logic/clock.js';
+import { today as clockToday, now as clockNow } from '../../logic/clock.js';
 
 const EMU = import.meta.env.VITE_EMULATOR === '1' || (import.meta.env.DEV && typeof location !== 'undefined' && /[?&]emu=1/.test(location.search));
 
@@ -272,7 +272,7 @@ export const firestoreAdapter = {
       const next = steps.map((st) => {
         if (st.id !== stepId) return st;
         done = !st.done; title = st.title;
-        return { ...st, done, doneBy: done ? uid : null, doneAt: done ? Date.now() : null };
+        return { ...st, done, doneBy: done ? uid : null, doneAt: done ? clockNow().getTime() : null };
       });
       return { next, title, done };
     };

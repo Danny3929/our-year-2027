@@ -83,7 +83,7 @@ export function goalDetailScreen({ id }) {
           type: 'button', class: 'lrow', role: 'checkbox', 'aria-checked': m.done ? 'true' : 'false', 'data-testid': `ms-${m.id}`,
           onclick: () => app.run(() => app.api.toggleMilestone(app.uid(), g.id, m.id)),
         },
-        h('span', { class: 'tick', style: { width: '28px', height: '28px' }, 'aria-pressed': m.done ? 'true' : 'false' }, icon('check', { size: 18 })),
+        h('span', { class: `tick${m.done ? ' on' : ''}`, style: { width: '28px', height: '28px' } }, icon('check', { size: 18 })),
         h('span', { class: 'grow' }, h('span', { class: 'lrow-title', style: { display: 'block', fontWeight: 400, textDecoration: m.done ? 'line-through' : null, color: m.done ? 'var(--ink-2)' : null } }, m.title),
           h('span', { class: 'lrow-sub' }, fmtMonth(m.month, false), m.done && m.doneDay ? `, done ${fmtDay(m.doneDay)}` : '')),
         late ? h('span', { class: 'pill-tag tag-late' }, `Late, from ${fmtMonth(m.month, false)}`) : null));

@@ -17,8 +17,7 @@ function badgeCount() {
 function tab(id, label, path, active, badge, pre = 'tab') {
   return h('a', {
     class: 'tab', href: `#${path}`, 'aria-current': active === id ? 'page' : null, 'data-testid': `${pre}-${id}`,
-    'aria-label': badge ? `${label}, ${badge} check-in${badge === 1 ? '' : 's'} need you` : label,
-  }, icon(id, { size: 24 }), h('span', null, label), badge ? h('span', { class: 'tab-badge', 'aria-hidden': 'true' }, String(badge)) : null);
+  }, icon(id, { size: 24 }), h('span', null, label), badge ? h('span', { class: 'tab-badge' }, String(badge), h('span', { class: 'sr-only' }, ` check-in${badge === 1 ? '' : 's'} need you`)) : null);
 }
 
 export function tabbar(active) {

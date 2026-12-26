@@ -28,7 +28,7 @@ export function homeScreen() {
 
   const top = h('header', { class: 'topbar' },
     h('h1', { class: 'greet grow ellipsis', style: { '--me-color': `var(--p${me.colorIdx})` } }, `${greeting(now())}, `, h('span', { class: 'u' }, me.name)),
-    h('a', { href: '#/settings', class: 'icon-btn', 'aria-label': 'Settings and profile', 'data-testid': 'home-avatar' }, avatar(me, { size: 36, title: false })));
+    h('a', { href: '#/settings', class: 'icon-btn', 'data-testid': 'home-avatar' }, avatar(me, { size: 36, title: false }), h('span', { class: 'sr-only' }, 'Settings and profile')));
 
   const rib = ribbon({ months: ribbonMonths(goals, yearMonths()), today: t, personColorIdx: me.colorIdx, onMonth: (m) => openSheet('month', { m }) });
 

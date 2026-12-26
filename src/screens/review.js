@@ -38,14 +38,14 @@ export function reviewScreen() {
           h('span', { class: 'bar', style: { display: 'block', marginTop: '6px' }, role: 'img', 'aria-label': `${v.done} of ${v.planned} done` }, h('span', { class: 'bar-fill', style: { width: `${(100 * v.done) / v.planned}%`, background: 'var(--accent)' } }))))))),
     h('section', { 'aria-label': 'Month by month' }, sectionHead('Month by month', h('span', { class: 'muted xs' }, 'steps, check-ins, habit days, mood')),
       h('ul', { class: 'list list-inset' }, r.timeline.map((m, i) => h('li', {
-        class: 'lrow', style: { minHeight: '44px', opacity: m.future ? 0.5 : 1 }, 'aria-label': m.future ? `${fmtMonth(m.month)}, still ahead` : `${fmtMonth(m.month)}: ${m.milestones} steps, ${m.checkins} check-ins, ${m.habitDays} habit days${m.mood ? `, mood ${m.mood}` : ''}${m.current ? ', this month' : ''}`,
+        class: 'lrow', style: { minHeight: '44px' }, 'aria-label': m.future ? `${fmtMonth(m.month)}, still ahead` : `${fmtMonth(m.month)}: ${m.milestones} steps, ${m.checkins} check-ins, ${m.habitDays} habit days${m.mood ? `, mood ${m.mood}` : ''}${m.current ? ', this month' : ''}`,
       },
-      h('span', { class: `month-chip`, style: m.current ? { background: 'var(--accent)', color: 'var(--accent-ink)' } : null }, MONTH_SHORT[i]),
+      h('span', { class: `month-chip`, style: m.current ? { background: 'var(--accent)', color: 'var(--accent-ink)' } : m.future ? { background: 'transparent', boxShadow: 'inset 0 0 0 1px var(--surface-2)', color: 'var(--ink-2)' } : null }, MONTH_SHORT[i]),
       m.future ? h('span', { class: 'grow muted small' }, 'Still ahead')
         : h('span', { class: 'grow row small num', style: { gap: 'var(--s-4)' }, 'aria-hidden': 'true' },
           h('span', { class: 'row', style: { gap: '4px' } }, icon('flag', { size: 16 }), String(m.milestones)),
           h('span', { class: 'row', style: { gap: '4px' } }, icon('check', { size: 16 }), String(m.checkins)),
-          h('span', { class: 'row', style: { gap: '4px' } }, icon('habits', { size: 16 }), String(m.habitDays))),
+          h('span', { class: 'row', style: { gap: '4px' } }, icon('fun', { size: 16 }), String(m.habitDays))),
       !m.future && m.mood ? h('span', { 'aria-hidden': 'true', title: MOOD_LABEL[Math.round(m.mood) - 1] }, moodFace(Math.round(m.mood), 22)) : null)))),
     r.highlights.length ? h('section', { 'aria-label': 'Highlights' }, sectionHead('Highlights'),
       r.highlights.map((c) => h('figure', { class: 'card', style: { margin: '0 0 var(--s-3)' } },

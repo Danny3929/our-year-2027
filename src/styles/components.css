@@ -253,3 +253,10 @@ button.lrow:active, a.lrow:active { background: var(--surface-2); }
 a.icon-btn { text-decoration: none; }
 .habit-mini { align-content: start; }
 
+.tick.on { background: var(--accent); box-shadow: none; }
+.tick.on svg { opacity: 1; transform: scale(1); }
+
+.ribbon > [role=listitem] > .rseg { width: 100%; }
+
+.num-tile .big-num { font-size: 2rem; line-height: 2.5rem; }
+

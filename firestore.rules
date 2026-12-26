@@ -1,6 +1,6 @@
 rules_version = '2';
 // Our Year 2027 rules. Base = the LIVE rules in firebase-live/firestore.rules (published 2026-12-27).
-// ONE compatible addition, marked "ADDED": a member may remove ONLY themselves (leave the family).
+// Two changes, both marked: ADDED (a member may remove ONLY themselves = leave) and FIXED (subcollection match).
 // Until this file is published, everything works except "Leave family" (the app says so).
 // Data model:
 //   users/{uid}                        the person's own prefs doc (only them)
@@ -48,7 +48,9 @@ service cloud.firestore {
         );
       allow delete: if signedIn() && resource.data.createdBy == request.auth.uid;
 
-      match /{doc=**} {
+      // FIXED (needs publishing): the live file used /{doc=**}, which in rules v2 also matches the family doc
+      // itself, so any member could delete the family, remove others or change createdBy. {sub} forces a subcollection.
+      match /{sub}/{doc=**} {
         allow read, write: if isMember(fid);
       }
     }
