@@ -24,6 +24,7 @@
 | 9 APK + Pages | yes | 5af1094, site live |
 | 10 e2e + Android | e2e yes; Android smoke test **skipped** (emulator busy, see 9) | 7e9254d |
 | 11 docs | yes | last commit |
+| extra: share summary + 320 px chip fix | yes | c8bfb09 |
 
 ## 2. What it is
 "Our Year 2027": a family planner for 4 people. Private goals with monthly steps and a progress ring, monthly
@@ -95,12 +96,15 @@ I did **not** create any account on the live project (tests use the emulators on
 ## 8. Screenshot review (all opened and looked at)
 Files in moss-files: `our-year-mockup-A/B/C.png` and `our-year-<screen>-<theme>.png` for welcome, home, goals, goal,
 checkin, family, shared, habits, review (+ review-long), settings in journal/luxe/bright; `our-year-home-desktop-*`,
-`our-year-review-desktop-journal`, `our-year-ready-home-*` (before 2027), `our-year-empty-*-journal`, `our-year-home-320-journal`.
+`our-year-review-desktop-journal`, `our-year-ready-home-*` (before 2027), `our-year-empty-*-journal`, `our-year-home-320-journal`, `our-year-home-320-empty-journal`;
+`our-year-shots/share-<theme>.png` = the Share summary picture.
 - Home (all themes): ok. Fixed: ribbon label and Bright person colour were not applied (CSS custom properties set via
   `Object.assign` silently fail; `h()` now uses `setProperty`), no gap under the ribbon, underlined avatar.
 - Check-in sheet: fixed an empty grey bar (`[hidden]` overridden by `display:flex`).
 - Review: fixed "23 of 45" wrapping, faded future months failing contrast, same icon for check-ins and habit days.
 - Desktop: fixed columns overflowing next to the side nav. 320 px: fixed colour swatches overflowing (now no horizontal scroll).
+- 320 px empty account: the centred category chips on empty Home and Goals ran off the card and pushed the tab bar wider;
+  they now wrap (`.chips-center`). The checker `scripts/overflow.mjs` (6 screens x 3 themes, `OV_EMPTY`/`OV_DATE`) found it and now passes.
 - Welcome: fixed the ribbon always saying "starts in 1 day".
 - Money: now "KES 38,000" everywhere (Intl gave "Ksh").
 - Open (minor): "Getting ready" Home with the demo seed shows rings with progress from 2027 data (only possible in the demo date override).
@@ -113,7 +117,7 @@ reach 4 (the hero's Check in pills sit at y 260-370, a little above the planned 
 
 ## 9. Known issues and accepted risks
 - **Android smoke test not run.** `moss_test` was running all night with another app in front (`com.folio.reader`,
-  "Currently Active"), checked at 21:51, 00:45 and again before finishing. The brief says not to disturb other apps, so
+  "Currently Active"), checked 4 times through the night, last at 22:43 UTC (`com.folio.reader` still top-resumed). The brief says not to disturb other apps, so
   I did not install or launch. To test: `adb install -r our-year-2027.apk`, open "Our Year", "Try the demo".
 - Owner powers (remove a member, transfer owner) cut: the live rules give the creator no extra update rights.
   Any member can rotate the invite code.
@@ -132,8 +136,10 @@ reach 4 (the hero's Check in pills sit at y 260-370, a little above the planned 
 - Contrast fixes in Bright: `--success` #156B40, `--p2` #0B7A3B.
 - Capacitor 8 (android-35 platform missing; 34 and 36 installed).
 - View Transitions not used: a 240 ms CSS fade + 12 px slide on route change instead (works everywhere, off with reduced motion).
-- "Share summary" image cut (cut-list item 1).
+- "Share summary" (cut-list item 1) was built after all: button at the end of Review draws a 1080x1350 picture in the
+  current theme (`src/ui/shareImage.js`). Web: share sheet if the browser can share files, else download + toast. Android:
+  shares the numbers as text (sharing a file needs an extra Filesystem plugin). Checked by `npm run shots:share`, which presses the real button.
 
 ## 11. Next step (for a resumed job)
 Publish rules -> install the APK on one phone -> sign up 2 accounts and walk through join, shared goal, check-in.
-Ideas: share-summary image, web push, owner tools once rules allow, drag to reorder steps.
+Ideas: share the picture on Android (add @capacitor/filesystem), web push, owner tools once rules allow, drag to reorder steps.

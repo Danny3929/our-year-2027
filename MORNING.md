@@ -12,6 +12,7 @@ All three are real screens, and everyone can switch in Settings > Theme. Tell me
 - Website: https://danny3929.github.io/our-year-2027/ ("Try the demo" needs no account; it shows a lived-in 9 March 2027).
 - APK: `C:\Users\hp\.openclaw\moss-files\our-year-2027.apk`
 - Screenshots of every screen in every theme: `our-year-*.png` in moss-files.
+- New: Review > "Share summary" makes a picture of your year so far (`our-year-shots/share-*.png` shows it in each theme).
 
 ## Needs you
 1. **Publish the new Firestore rules** (they close a hole I found in the live rules: any member could delete the family).

@@ -1,0 +1,8 @@
+Our Year 2027: build finished 2026-12-26 22:43 (UTC)
+Unit: 222/222   Rules: 22/22   E2E: 18/18 checks (covers all 8 planned steps)   axe: 0 serious/critical
+APK: C:\Users\hp\.openclaw\moss-files\our-year-2027.apk (5.3 MB, versionCode 1)
+Website: https://danny3929.github.io/our-year-2027/ (real public Firebase config; "Try the demo" = demo mode)
+Android emulator: skipped (moss_test busy: com.folio.reader)
+Mockups: our-year-mockup-A/B/C.png   Screens: 47 files
+Not done: Android smoke test, publishing the new Firestore rules (needs Dan, see MORNING.md), owner tools
+Read MORNING.md first.
