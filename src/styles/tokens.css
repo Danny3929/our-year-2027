@@ -1,0 +1,32 @@
+/* Shared tokens (PLAN section 3). Colours live in themes.css. */
+:root {
+  --s-1: 4px; --s-2: 8px; --s-3: 12px; --s-4: 16px; --s-5: 24px; --s-6: 32px; --s-7: 48px; --s-8: 64px;
+
+  --t-xs: 0.75rem;   --lh-xs: 1rem;      /* 12/16 */
+  --t-sm: 0.875rem;  --lh-sm: 1.25rem;   /* 14/20 */
+  --t-md: 1.0625rem; --lh-md: 1.5625rem; /* 17/25 body */
+  --t-lg: 1.25rem;   --lh-lg: 1.625rem;  /* 20/26 */
+  --t-xl: 1.75rem;   --lh-xl: 2.125rem;  /* 28/34 */
+  --t-2xl: 2.5rem;   --lh-2xl: 2.75rem;  /* 40/44 */
+
+  --w-regular: 400; --w-strong: 600; --w-heavy: 600;
+
+  --r-sm: 10px; --r-md: 16px; --r-lg: 22px; --r-pill: 999px;
+
+  --shadow-0: none;
+  --shadow-sheet: 0 -8px 32px rgb(0 0 0 / 0.12);
+
+  --ease: cubic-bezier(.2, .8, .2, 1);
+  --dur-1: 140ms; --dur-2: 240ms; --dur-3: 600ms;
+
+  --tap: 44px;
+  --tabbar-h: 64px;
+  --sys-inset-top: 0px;
+  --sys-inset-bottom: 0px;
+  --inset-top: max(env(safe-area-inset-top, 0px), var(--sys-inset-top));
+  --inset-bottom: max(env(safe-area-inset-bottom, 0px), var(--sys-inset-bottom));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root { --dur-1: 0ms; --dur-2: 0ms; --dur-3: 0ms; }
+}

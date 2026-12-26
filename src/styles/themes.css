@@ -1,0 +1,104 @@
+/* Three themes, same variable names. Journal (A) is the default.
+   tests/contrast.test.js parses this file: keep one "--name: #hex;" per declaration. */
+
+/* A: Warm journal. Apple discipline + lovable / mastercard paper canvas. */
+:root, [data-theme="journal"] {
+  --bg: #F6F1E7;
+  --surface: #FFFDF8;
+  --surface-2: #EDE5D4;
+  --ink: #1E2A24;
+  --ink-2: #59625B;
+  --accent: #1F4D3A;
+  --accent-ink: #FFFFFF;
+  --accent-soft: #DCE8DF;
+  --success: #2E6B44;
+  --warning: #8A5800;
+  --danger: #A3302B;
+  --ring-track: #E3DAC6;
+  --focus: #1F4D3A;
+  --p0: #2D6A8C;
+  --p1: #9A4A6B;
+  --p2: #5F7526;
+  --p3: #8C6517;
+  --p4: #6A4C93;
+  --p5: #2F6B6B;
+  --p6: #A0472E;
+  --p7: #4B5A8C;
+  --avatar-ink: #FFFFFF;
+  --font-display: "Fraunces Variable", Georgia, "Times New Roman", serif;
+  --font-body: "Inter Variable", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --display-weight: 600;
+  --display-track: -0.01em;
+  --card-bg: var(--surface);
+  --card-border: transparent;
+  --r-lg: 22px;
+  color-scheme: light;
+}
+
+/* B: Dark luxe. Apple discipline + linear.app / superhuman dark. */
+[data-theme="luxe"] {
+  --bg: #0B0F1A;
+  --surface: #151B2B;
+  --surface-2: #1D2538;
+  --ink: #F2EFE8;
+  --ink-2: #A7AEBF;
+  --accent: #D9B46A;
+  --accent-ink: #1A1405;
+  --accent-soft: #2A2516;
+  --success: #6FCF97;
+  --warning: #F2C14E;
+  --danger: #FF8A7E;
+  --ring-track: #283149;
+  --focus: #D9B46A;
+  --p0: #82B4FF;
+  --p1: #F49AAB;
+  --p2: #7FD8A8;
+  --p3: #C7A3FF;
+  --p4: #F2C14E;
+  --p5: #6FD3E0;
+  --p6: #FFB37A;
+  --p7: #B8C4FF;
+  --avatar-ink: #0B0F1A;
+  --font-display: "Inter Variable", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-body: "Inter Variable", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --display-weight: 600;
+  --display-track: -0.02em;
+  --card-bg: rgb(21 27 43 / 0.72);
+  --card-border: rgb(255 255 255 / 0.06);
+  --r-lg: 22px;
+  color-scheme: dark;
+}
+
+/* C: Bright family. Apple discipline + airbnb white canvas; each person owns a bold colour. */
+[data-theme="bright"] {
+  --bg: #FFFFFF;
+  --surface: #F5F5F7;
+  --surface-2: #EAEAEE;
+  --ink: #1D1D1F;
+  --ink-2: #5C5C66;
+  --accent: #1D1D1F;
+  --accent-ink: #FFFFFF;
+  --accent-soft: #EDEDF0;
+  --success: #156B40;
+  --warning: #935C00;
+  --danger: #C4262E;
+  --ring-track: #E6E6EB;
+  --focus: #0062E6;
+  --p0: #0062E6;
+  --p1: #D92D35;
+  --p2: #0B7A3B;
+  --p3: #8A44C8;
+  --p4: #C2410C;
+  --p5: #0E7490;
+  --p6: #BE185D;
+  --p7: #4D7C0F;
+  --avatar-ink: #FFFFFF;
+  --font-display: "Plus Jakarta Sans Variable", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-body: "Plus Jakarta Sans Variable", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --display-weight: 700;
+  --display-track: -0.015em;
+  --card-bg: var(--surface);
+  --card-border: transparent;
+  --r-lg: 26px;
+  color-scheme: light;
+}
