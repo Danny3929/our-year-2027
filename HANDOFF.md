@@ -120,7 +120,7 @@ reach 4 (the hero's Check in pills sit at y 260-370, a little above the planned 
 
 ## 9. Known issues and accepted risks
 - **Android smoke test not run.** `moss_test` was running all night with another app in front (`com.folio.reader`,
-  "Currently Active"), checked 4 times through the night, last at 22:43 UTC (`com.folio.reader` still top-resumed). The brief says not to disturb other apps, so
+  "Currently Active"), checked every 5 minutes from 22:45 UTC by a watcher script, last result 00:42 UTC (`com.folio.reader` still top-resumed). The brief says not to disturb other apps, so
   I did not install or launch. To test: `adb install -r our-year-2027.apk`, open "Our Year", "Try the demo".
 - Owner powers (remove a member, transfer owner) cut: the live rules give the creator no extra update rights.
   Any member can rotate the invite code.
